@@ -3,58 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pavan Weds Sowmya Priskilla</title>
+<meta name="theme-color" content="#f8f1e4">
+<title>Pavan &amp; Sowmya Priskilla | Wedding Invitation</title>
 <style>
+:root{--gold:#b58a43;--deep:#60451f;--cream:#fffaf0;--ink:#493b2a}
 *{box-sizing:border-box}
-body{margin:0;font-family:Georgia,serif;background:#fffdf8;color:#51412d;text-align:center}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px;background:linear-gradient(180deg,#fffdf8,#f8eedb)}
-.cross{font-size:65px;color:#b18a42;margin-bottom:15px}
-.small{letter-spacing:4px;text-transform:uppercase;color:#a17b39;font-size:12px}
-h1{font-size:clamp(38px,10vw,66px);font-weight:normal;color:#9a7435;margin:22px 0}
-.heart{color:#bd9a54}
-.names{font-size:clamp(23px,6vw,34px);line-height:1.6}
-.date{margin-top:25px;padding:18px 28px;border-top:1px solid #c7a86b;border-bottom:1px solid #c7a86b;line-height:2}
-section{padding:55px 22px;max-width:700px;margin:auto}
-h2{font-size:29px;color:#a17b39;font-weight:normal}
-p{font-size:17px;line-height:1.9}
-.verse{background:#f7efdf;padding:35px 22px;margin:20px auto;border-radius:12px}
-.footer{background:#eee2ca;padding:35px 15px;color:#806333}
-.gold{color:#a17b39}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,a{font:inherit}
+.cover{min-height:100svh;display:grid;place-items:center;padding:26px;background:radial-gradient(circle at top,#fff 0,#f7edda 70%,#ead8b7 100%)}
+.cover-card{width:min(100%,520px);min-height:78svh;border:1px solid var(--gold);outline:5px double #d8bd87;outline-offset:-12px;border-radius:180px 180px 18px 18px;padding:60px 24px 36px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 55px #6b4c241c;position:relative;overflow:hidden}
+.cover-card:before,.cover-card:after{content:"✦ ❧ ✦ ❧ ✦";position:absolute;left:0;right:0;color:#c49b56;letter-spacing:8px;font-size:19px}
+.cover-card:before{top:25px}.cover-card:after{bottom:22px}
+.cross{font-size:54px;color:var(--gold);line-height:1}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#98733a;margin:20px 0}
+h1{font-size:clamp(38px,9vw,60px);font-weight:normal;color:var(--deep);line-height:1.12;margin:12px 0}
+.amp{color:var(--gold);font-style:italic}
+.cover-date{margin:22px 0;color:#80612f;letter-spacing:2px}
+.open-btn,.music-btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d9bd83,#a77a35);color:white;border-radius:30px;padding:14px 25px;cursor:pointer;box-shadow:0 5px 15px #8b692d2b}
+.open-btn{margin-top:20px}
+section{padding:76px 22px;text-align:center;position:relative}
+.inner{max-width:760px;margin:auto}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#a17a3e}
+h2{font-size:clamp(28px,6vw,42px);font-weight:normal;color:var(--deep);margin:12px 0 22px}
+p{font-size:17px;line-height:1.85}
+.rule{width:110px;height:1px;background:var(--gold);margin:24px auto}
+.names{font-size:clamp(30px,7vw,46px);color:var(--deep);line-height:1.45}
+.verse,.detail-card{background:#fffdf8;border:1px solid #dfc99e;border-radius:18px;padding:28px 22px;box-shadow:0 12px 35px #6b4c2410}
+.verse{background:linear-gradient(145deg,#fffdf8,#f4ead6)}
+.datebox{font-size:24px;color:var(--deep);line-height:1.7}
+.venue-link{display:inline-block;margin-top:14px;color:#805b25;text-decoration:underline;text-underline-offset:4px}
+footer{padding:65px 20px;text-align:center;background:#efe2c8}
+.music{position:fixed;right:16px;bottom:16px;z-index:10}
+.music-btn{padding:12px 17px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+.small{font:13px Arial,sans-serif;color:#8a744f}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<header class="hero">
-<div class="cross">✝</div>
-<div class="small">Together with God's Blessings</div>
-<h1>Wedding Invitation</h1>
-<div class="names">Pavan<br><span class="heart">♥</span><br>Sowmya Priskilla</div>
-<div class="date">
-<div class="small">Wedding Celebration</div>
-<strong>9 November 2026</strong><br>
-10:00 AM
-</div>
-<p>Two hearts, one love, blessed by God.</p>
+<header class="cover" id="top">
+  <div class="cover-card">
+    <div class="cross">✝</div>
+    <div class="eyebrow">Together with God's Blessings</div>
+    <div class="small">You are joyfully invited to celebrate</div>
+    <h1>Pavan<br><span class="amp">&amp;</span><br>Sowmya Priskilla</h1>
+    <div class="rule"></div>
+    <div class="cover-date">WEDNESDAY · 09 DECEMBER 2026</div>
+    <button class="open-btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">Open Invitation ♡</button>
+  </div>
 </header>
+
+<main id="invitation">
 <section>
-<div class="cross">✝</div>
-<h2>With God's Blessings</h2>
-<p>With great joy and gratitude to Almighty God, we invite you to celebrate the holy wedding of Pavan and Sowmya Priskilla.</p>
+  <div class="inner reveal">
+    <div class="cross">✝</div>
+    <div class="kicker">A Celebration of Love &amp; Faith</div>
+    <h2>Wedding Invitation</h2>
+    <p>With grateful hearts and God's blessings, we invite you to join us as</p>
+    <div class="names">Pavan <span class="amp">&amp;</span><br>Sowmya Priskilla</div>
+    <p>begin their beautiful journey together.</p>
+  </div>
 </section>
-<section class="verse">
-<h2>A Bible Blessing</h2>
-<p>"Therefore what God has joined together, let no one separate."</p>
-<strong class="gold">Matthew 19:6</strong>
-</section>
+
 <section>
-<h2>Wedding Ceremony</h2>
-<p><strong class="gold">Pavan ♥ Sowmya Priskilla</strong></p>
-<p>We warmly invite you to join us and bless our new journey together.</p>
-<p>Venue details will be updated soon.</p>
+  <div class="inner reveal verse">
+    <div class="kicker">A Blessing from the Bible</div>
+    <h2>Joined in Love</h2>
+    <p>“Therefore what God has joined together, let no one separate.”</p>
+    <div class="rule"></div>
+    <strong>Matthew 19:6</strong>
+  </div>
 </section>
-<footer class="footer">
-<div class="cross">✝</div>
-<h2>God Bless Our Union</h2>
-<p>With Love, Pavan & Sowmya Priskilla</p>
+
+<section>
+  <div class="inner reveal">
+    <div class="kicker">Save the Date</div>
+    <h2>The Wedding Day</h2>
+    <div class="detail-card">
+      <div class="datebox">09 · 12 · 2026</div>
+      <p><strong>Wednesday | 10:00 AM</strong></p>
+      <div class="rule"></div>
+      <p class="small">We look forward to celebrating this special day with you.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner reveal">
+    <div class="kicker">Join Our Celebration</div>
+    <h2>Wedding Venue</h2>
+    <div class="detail-card">
+      <div class="cross">⌖</div>
+      <p><strong>Sri Devalla Gangayya Kondamma Kalyanamandapam</strong></p>
+      <p>Mallayapalem, Andhra Pradesh</p>
+      <a class="venue-link" href="https://maps.app.goo.gl/7nCeJnM2mjCNd4zD9" target="_blank" rel="noopener">Open location in Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="inner reveal">
+    <div class="cross">✝</div>
+    <h2>Your Presence Is Our Blessing</h2>
+    <p>We would be delighted to have you with us on our special day. Please join us and bless our new beginning.</p>
+    <div class="names" style="font-size:30px">Pavan <span class="amp">&amp;</span> Sowmya</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cross">✝</div>
+  <h2>God Bless Our Union</h2>
+  <p>With love, Pavan &amp; Sowmya Priskilla</p>
+  <div class="small">09 December 2026 · 10:00 AM</div>
 </footer>
+
+<audio id="bgm" src="wedding.mp3" preload="none" loop></audio>
+<div class="music"><button class="music-btn" id="musicToggle" type="button">♫ Play Music</button></div>
+<script>
+const audio=document.getElementById('bgm');
+const musicButton=document.getElementById('musicToggle');
+musicButton.addEventListener('click',async()=>{
+  if(audio.paused){
+    try{await audio.play();musicButton.textContent='Ⅱ Pause Music'}
+    catch(e){musicButton.textContent='Music file missing'}
+  }else{audio.pause();musicButton.textContent='♫ Play Music'}
+});
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
