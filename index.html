@@ -48,10 +48,10 @@ footer{padding:65px 20px;text-align:center;background:#efe2c8}
     <div class="cross">✝</div>
     <div class="eyebrow">Together with God's Blessings</div>
     <div class="small">You are joyfully invited to celebrate</div>
-    <h1>Pavan<br><span class="amp">&amp;</span><br>Sowmya</h1>
+    <h1>Pavan<br><span class="amp">&amp;</span><br>Sowmya Priskilla</h1>
     <div class="rule"></div>
     <div class="cover-date">WEDNESDAY · 09 DECEMBER 2026</div>
-    <button class="open-btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'})">Open Invitation ♡</button>
+    <button class="open-btn" id="openBtn">Open Invitation ♡</button>
   </div>
 </header>
 
@@ -96,8 +96,8 @@ footer{padding:65px 20px;text-align:center;background:#efe2c8}
     <h2>Wedding Venue</h2>
     <div class="detail-card">
       <div class="cross">⌖</div>
-      <p><strong>Sri Devalla Gangayya Kondamma Kalyanamandapam</strong></p>
-      </p>
+      <p><strong>NEW LOCATION NAME HERE</strong></p>
+      <p>NEW ADDRESS HERE</p>
       <a class="venue-link" href="https://maps.app.goo.gl/Zuwf5NJNjhh7ggqe8?g_st=ac" target="_blank" rel="noopener">Open location in Google Maps ↗</a>
     </div>
   </div>
@@ -120,21 +120,33 @@ footer{padding:65px 20px;text-align:center;background:#efe2c8}
   <div class="small">09 December 2026 · 10:00 AM</div>
 </footer>
 
-<audio id="bgm" src="wedding.mp3" preload="none" loop></audio>
+<audio id="bgm" src="wedding.mp3" preload="auto" loop playsinline></audio>
 <div class="music"><button class="music-btn" id="musicToggle" type="button">♫ Play Music</button></div>
 <script>
-const audio=document.getElementById('bgm');
-const musicButton=document.getElementById('musicToggle');
-musicButton.addEventListener('click',async()=>{
-  if(audio.paused){
-    try{await audio.play();musicButton.textContent='Ⅱ Pause Music'}
-    catch(e){musicButton.textContent='Music file missing'}
-  }else{audio.pause();musicButton.textContent='♫ Play Music'}
+const audio = document.getElementById('bgm');
+const musicButton = document.getElementById('musicToggle');
+const openBtn = document.getElementById('openBtn');
+async function playMusic() {
+  try { await audio.play(); musicButton.textContent = 'Ⅱ Pause Music'; }
+  catch(e) { musicButton.textContent = '♫ Play Music'; }
+}
+openBtn.addEventListener('click', () => {
+  playMusic();
+  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
 });
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}});
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+window.addEventListener('load', () => { playMusic(); });
+document.addEventListener('click', playMusic, { once: true });
+document.addEventListener('touchstart', playMusic, { once: true });
+musicButton.addEventListener('click', async () => {
+  if(audio.paused){ await playMusic(); }
+  else { audio.pause(); musicButton.textContent = '♫ Play Music'; }
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add('show'); observer.unobserve(entry.target); }
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
