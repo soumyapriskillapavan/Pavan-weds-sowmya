@@ -7,15 +7,12 @@
 <title>Pavan &amp; Soumya Priskilla | Wedding Invitation</title>
 
 <!-- WhatsApp / Link Thumbnail - Christian Wedding Pic -->
-<meta property="og:image" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pavan ♥️ Soumya Priskilla | Wedding Invitation">
-<meta property="og:description" content="With God's Blessings | Wednesday, 09 December 2026 | 10:00 AM | Join us to celebrate our wedding!">
+<meta property="og:title" content="Pavan weds Soumya Priskilla · Wedding Invitation">
+<meta property="og:description" content="Wednesday, 9 December 2026 · 10:00 AM · Sri Devalla Gangayya Kondamma Kalyanamandapam, Valluru">
 <meta property="og:url" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/">
-<meta property="og:image" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg">
-<meta property="og:image:secure_url" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg">
+<meta property="og:image" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg?v=6">
+<meta property="og:image:secure_url" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg?v=6">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pavan ♥️ Soumya Priskilla | Wedding Invitation">
 <meta name="twitter:description" content="09 December 2026 | 10:00 AM | Join us to celebrate!">
-<meta name="twitter:image" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg">
+<meta name="twitter:image" content="https://soumyapriskillapavan.github.io/Pavan-weds-soumyapriskilla/cover.jpg?v=6">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -413,6 +410,34 @@ document.getElementById('openBtn').addEventListener('click', () => {
     document.body.appendChild(p);
   }
 });
+</script>
+<script>
+// Auto-advance: if the guest does nothing for a while, move to the next slide
+(() => {
+  const WAIT = 7000; // milliseconds of no activity; change this to make it faster or slower
+  const slides = [...document.querySelectorAll('main > section, footer')];
+  let timer, touching = false;
+
+  function advance() {
+    if (touching || document.hidden) return restart();
+    // the slide the guest is looking at now
+    const current = slides.filter(el => el.getBoundingClientRect().top <= innerHeight * .4).pop();
+    // the cover waits for "Open Invitation"; the walking slide moves on by itself
+    if (!current || current.classList.contains('walk-section')) return;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 5) return; // end of page
+    const box = current.getBoundingClientRect();
+    if (box.bottom > innerHeight + 80) scrollBy({top: innerHeight * .7, behavior: 'smooth'}); // long slide: show the rest first
+    else slides[slides.indexOf(current) + 1]?.scrollIntoView({behavior: 'smooth'});
+  }
+  function restart() {
+    clearTimeout(timer);
+    timer = setTimeout(advance, WAIT);
+  }
+  ['scroll', 'wheel', 'keydown', 'mousedown', 'click'].forEach(n => addEventListener(n, restart, {passive: true}));
+  addEventListener('touchstart', () => { touching = true; restart(); }, {passive: true});
+  ['touchend', 'touchcancel'].forEach(n => addEventListener(n, () => { touching = false; restart(); }, {passive: true}));
+  document.addEventListener('visibilitychange', restart);
+})();
 </script>
 </body>
 </html>
